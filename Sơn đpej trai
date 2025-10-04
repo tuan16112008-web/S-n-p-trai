@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Chúc mừng sinh nhật Sơn!</title>
+<style>
+    body {
+        text-align: center;
+        background: linear-gradient(135deg, #ff8a8a, #ffb6b6);
+        font-family: 'Arial', sans-serif;
+        color: white;
+        overflow: hidden;
+    }
+    h1 {
+        margin-top: 20px;
+        font-size: 40px;
+        text-shadow: 2px 2px 8px #ff4d4d;
+    }
+    #video-container {
+        margin-top: 20px;
+    }
+    button {
+        padding: 12px 25px;
+        font-size: 18px;
+        background-color: white;
+        color: #ff4d4d;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-top: 20px;
+    }
+    #message {
+        margin-top: 30px;
+        font-size: 24px;
+        font-weight: bold;
+    }
+    /* Pháo hoa */
+    .firework {
+        position: fixed;
+        width: 5px;
+        height: 5px;
+        background: white;
+        animation: explode 1s linear infinite;
+    }
+    @keyframes explode {
+        0% {transform: translateY(0) scale(1); opacity: 1;}
+        100% {transform: translateY(-200px) scale(2); opacity: 0;}
+    }
+</style>
+</head>
+<body>
+
+<h1>🎂 Chúc mừng sinh nhật Sơn! 🎉</h1>
+
+<div id="video-container">
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/u57HBBO1zV4?autoplay=1&mute=0" 
+    frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+</div>
+
+<button onclick="showMessage()">Nhận lời chúc 🎁</button>
+<div id="message"></div>
+
+<script>
+    const messages = [
+        "🎉 Chúc Sơn tuổi mới tràn đầy niềm vui và tiếng cười!",
+        "💖 Chúc Sơn hạnh phúc, khỏe mạnh và luôn gặp điều may mắn!",
+        "🎂 Chúc mừng sinh nhật! Mong những điều tuyệt nhất sẽ đến với Sơn!",
+        "🔥 Chúc Sơn ngày càng ngầu hơn, chất hơn và thành công hơn!",
+        "🌟 Sinh nhật vui vẻ! Hôm nay là ngày của Sơn, hãy tỏa sáng nhé!"
+    ];
+
+    function showMessage() {
+        const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+        document.getElementById("message").innerText = randomMsg;
+    }
+
+    function createFirework() {
+        const firework = document.createElement("div");
+        firework.className = "firework";
+        firework.style.left = Math.random() * window.innerWidth + "px";
+        firework.style.top = window.innerHeight + "px";
+        document.body.appendChild(firework);
+        setTimeout(() => firework.remove(), 1000);
+    }
+    setInterval(createFirework, 200);
+</script>
+
+</body>
+</html>
